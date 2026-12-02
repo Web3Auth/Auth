@@ -38,7 +38,7 @@ export default defineConfig({
   },
   fmt: {
     ...formatPreset(),
-    ignorePatterns: ["examples/**", "dist/**", "coverage/**", "package-lock.json", "CHANGELOG.md", ".changeset/*.md"],
+    ignorePatterns: ["examples/**", "dist/**", "coverage/**", "package-lock.json", "CHANGELOG.md"],
   },
   lint: {
     ...lint,
