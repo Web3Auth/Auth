@@ -110,11 +110,6 @@ jobs:
           # Dependabot subjects only; --no-merges skips GitHub's pull/N/merge test commits.
           subjects="$(git log "origin/${BASE_REF}..HEAD" --no-merges --format='%an %s' | sed -n 's/^dependabot\[bot\] //p')"
 
-          # Actions bumps only change workflow files, so they never release.
-          if [[ "${HEAD_REF}" == dependabot/github_actions/* ]]; then
-            exit 0
-          fi
-
           # devDependency-only bumps (chore(deps-dev):) never release.
           if [[ "${HEAD_REF}" == dependabot/* ]] && [[ -n "${subjects}" ]] && ! grep -qv '^chore(deps-dev):' <<<"${subjects}"; then
             exit 0
