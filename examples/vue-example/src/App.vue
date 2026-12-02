@@ -421,20 +421,6 @@
               />
             </div>
             <div>
-              <Select
-                v-if="showEmailFlow"
-                v-model="emailFlowType"
-                data-testid="emailFlow"
-                class="mt-3"
-                label="Select Email Flow*"
-                aria-label="Select Email Flow*"
-                placeholder="Select Email Flow"
-                :options="Object.values(EMAIL_FLOW).map((x) => ({ name: x, value: x }))"
-                :helper-text="`Selected Email Flow: ${emailFlowType}`"
-                :error="!emailFlowType"
-              />
-            </div>
-            <div>
               <TextField
                 v-if="selectedLoginProvider === AUTH_CONNECTION.EMAIL_PASSWORDLESS"
                 v-model="login_hint"
@@ -578,13 +564,6 @@ const languages: { name: string; value: LANGUAGE_TYPE }[] = [
   { name: "Amharic", value: LANGUAGES.am },
 ];
 
-const EMAIL_FLOW = {
-  link: "link",
-  code: "code",
-} as const;
-
-type EMAIL_FLOW_TYPE = (typeof EMAIL_FLOW)[keyof typeof EMAIL_FLOW];
-
 const loading = ref(false);
 const privKey = ref("");
 const mfaEnabled = ref(false);
@@ -597,7 +576,6 @@ const selectedOpenloginNetwork = ref<WEB3AUTH_NETWORK_TYPE>(WEB3AUTH_NETWORK.SAP
 const includeUserDataInToken = ref(true);
 const useWalletKey = ref(false);
 const selectedBuildEnv = ref<BUILD_ENV_TYPE>(BUILD_ENV.PRODUCTION);
-const emailFlowType = ref<EMAIL_FLOW_TYPE>(EMAIL_FLOW.code);
 const customSdkUrl = ref("");
 const whitelabelConfig = ref<WhiteLabelData>(whitelabel);
 const selectedMfaLevel = ref<MfaLevelType>(MFA_LEVELS.NONE);
@@ -673,7 +651,6 @@ const init = async () => {
       includeUserDataInToken.value = state.includeUserDataInToken;
       useWalletKey.value = state.useWalletKey;
       selectedBuildEnv.value = state.selectedBuildEnv;
-      emailFlowType.value = state.emailFlowType;
       whitelabelConfig.value = state.whitelabelConfig;
       selectedCurve.value = state.selectedCurve;
       selectedMfaLevel.value = state.selectedMfaLevel;
@@ -719,7 +696,6 @@ const computedLoginProviders = computed(() =>
   Object.values(AUTH_CONNECTION).filter((x) => x !== "custom" && x !== "passkeys" && x !== "authenticator"),
 );
 
-const showEmailFlow = computed(() => selectedLoginProvider.value === AUTH_CONNECTION.EMAIL_PASSWORDLESS);
 const isLoginHintAvailable = computed(() => {
   if (selectedLoginProvider.value === AUTH_CONNECTION.EMAIL_PASSWORDLESS || selectedLoginProvider.value === AUTH_CONNECTION.SMS_PASSWORDLESS) {
     if (!login_hint.value) {
@@ -765,13 +741,6 @@ const login = async () => {
     if (isLongLines.value) {
       openLoginObj.extraLoginOptions = {
         login_hint: login_hint.value,
-      };
-    }
-
-    if (emailFlowType.value) {
-      openLoginObj.extraLoginOptions = {
-        ...openLoginObj.extraLoginOptions,
-        flow_type: emailFlowType.value,
       };
     }
 
@@ -893,7 +862,6 @@ watchEffect(() => {
     includeUserDataInToken: includeUserDataInToken.value,
     useWalletKey: useWalletKey.value,
     selectedBuildEnv: selectedBuildEnv.value,
-    emailFlowType: emailFlowType.value,
     customSdkUrl: customSdkUrl.value,
     whitelabelConfig: { ...whitelabelConfig.value },
     selectedMfaLevel: selectedMfaLevel.value,
