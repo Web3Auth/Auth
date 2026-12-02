@@ -30,7 +30,7 @@ export type BUILD_ENV_TYPE = (typeof BUILD_ENV)[keyof typeof BUILD_ENV];
 
 export type SDK_MODE_TYPE = (typeof SDK_MODE)[keyof typeof SDK_MODE];
 
-export type ExtraLoginOptions = Auth0ClientOptions;
+export type ExtraLoginOptions = Omit<Auth0ClientOptions, "flow_type"> & { flow_type?: never };
 
 export type LoginParams = {
   /**
