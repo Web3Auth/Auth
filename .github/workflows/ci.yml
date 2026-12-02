@@ -120,6 +120,14 @@ jobs:
             exit 0
           fi
 
+          # Example-only production bumps do not publish @web3auth/auth. A root lockfile in the same diff still releases.
+          if [[ "${HEAD_REF}" == dependabot/npm_and_yarn/* ]] && [[ -n "${subjects}" ]] && ! grep -qv '^chore(deps):' <<<"${subjects}"; then
+            names="$(git diff --name-only "origin/${BASE_REF}...HEAD")"
+            if [[ -n "${names}" ]] && ! grep -qv '^examples/' <<<"${names}"; then
+              exit 0
+            fi
+          fi
+
           if npm exec -- changeset status --since="origin/${BASE_REF}"; then
             exit 0
           fi
