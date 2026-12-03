@@ -1,5 +1,11 @@
 # @web3auth/auth
 
+## 12.1.1
+
+### Patch Changes
+
+- d5a529d: Bump vite-plus from ^1.6.0 to 1.8.0 and align the Vite alias (`vp migrate` + `vp install`), so `vp` commands resolve again. Also bumps the vitest family to 5.1.1, the versions vite-plus 1.8.0 peers expect.
+
 ## 12.1.0
 
 ### Minor Changes
