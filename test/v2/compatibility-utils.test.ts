@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { JRPCParams, JRPCRequest, Json } from "../../src";
 import { JsonRpcError } from "../../src/jrpc/errors";

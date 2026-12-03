@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { hasProperty, isObject, JRPCParams } from "../../src";
 import { JsonRpcEngineError } from "../../src/jrpc/v2/v2utils";

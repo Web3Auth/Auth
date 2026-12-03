@@ -1,5 +1,5 @@
 import { toBufferLike } from "@toruslabs/metadata-helpers";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { subkey } from "../src/subkey";
 
