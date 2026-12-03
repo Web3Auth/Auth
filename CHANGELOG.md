@@ -1,5 +1,15 @@
 # @web3auth/auth
 
+## 12.1.0
+
+### Minor Changes
+
+- fbe73ff: Remove the Email Passwordless `flow_type` login option.
+
+### Patch Changes
+
+- 0b5755f: Vue example: select the client ID per network and per server environment. The `production` and `staging` build envs use the production server client ID. The `development` and `testing` build envs use the development server client ID.
+
 ## 12.0.0
 
 ### Major Changes
