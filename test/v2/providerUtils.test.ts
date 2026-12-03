@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import { JRPCParams, JRPCRequest, JRPCResponse, Json } from "../../src";
 import { SafeEventEmitter } from "../../src/jrpc/safeEventEmitter";

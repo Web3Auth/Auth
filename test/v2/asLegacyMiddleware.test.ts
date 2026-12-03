@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import { JRPCEngine, JRPCFailure, JRPCRequest, JRPCSuccess, Json } from "../../src";
 import { asLegacyMiddleware } from "../../src/jrpc/v2/asLegacyMiddleware";

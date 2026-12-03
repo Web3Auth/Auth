@@ -75,12 +75,13 @@
     "@types/node": "^26.6.6",
     "@types/once": "^1.4.5",
     "@types/readable-stream": "^4.0.25",
-    "@vitest/coverage-istanbul": "5.1.0",
+    "@vitest/coverage-istanbul": "5.1.1",
     "color": "^5.0.3",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.2",
     "typescript": "^7.0.2",
-    "vite-plus": "^1.6.0"
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1"
   },
   "peerDependencies": {
     "color": "^5.x"
@@ -130,7 +131,7 @@
     "fsevents@2.3.3": false
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
-    "vitest": "5.1.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vitest": "5.1.1"
   }
 }

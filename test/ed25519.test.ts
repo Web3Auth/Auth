@@ -1,6 +1,6 @@
 import { getEd25519, hexToBytes } from "@toruslabs/metadata-helpers";
 import nacl from "@toruslabs/tweetnacl-js";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { getED25519Key } from "../src/ed25519";
 

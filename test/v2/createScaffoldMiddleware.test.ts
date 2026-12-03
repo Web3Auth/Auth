@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { JRPCRequest, rpcErrors } from "../../src";
 import { createScaffoldMiddleware } from "../../src/jrpc/v2/createScaffoldMiddleware";

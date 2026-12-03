@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import { JRPCId, JRPCNotification, JRPCRequest, Json } from "../../src";
 import { JRPCEngineV2 } from "../../src/jrpc/v2/jrpcEngineV2";

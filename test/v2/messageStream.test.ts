@@ -1,5 +1,5 @@
 import { Duplex } from "readable-stream";
-import { beforeEach, describe, expect, it, Mock, vi } from "vitest";
+import { beforeEach, describe, expect, it, Mock, vi } from "vite-plus/test";
 
 import type { SafeEventEmitter } from "../../src/jrpc/safeEventEmitter";
 import type { JRPCEngineV2 } from "../../src/jrpc/v2/jrpcEngineV2";
